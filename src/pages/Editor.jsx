@@ -453,8 +453,9 @@ alert("Diagram saved successfully!");
 
 </div>
 
+  
       {/* Editor Workspace */}
-      <div className="flex flex-col lg:flex-row gap-4">
+<div className="flex flex-col lg:flex-row gap-4 w-full min-w-0">
 
         {/* Shape Library */}
         <aside className="w-full lg:w-52 shrink-0 bg-card border border-border rounded-xl p-4">
@@ -516,20 +517,26 @@ alert("Diagram saved successfully!");
           </div>
         </aside>
 
-        {/* Drawing Canvas */}
-        <div
-          className="flex-1 bg-white border border-border rounded-xl overflow-hidden"
-          style={{ height: "650px", minWidth: 0 }}
-        >
-          <ReactFlow
-            nodes={nodes}
-            edges={edges}
-            nodeTypes={nodeTypes}
-            onNodesChange={onNodesChange}
-            onEdgesChange={onEdgesChange}
-            onConnect={onConnect}
-            fitView
-          >
+      
+      {/* Drawing Canvas */}
+<div
+  className="relative w-full lg:flex-1 bg-white border border-border rounded-xl overflow-hidden"
+  style={{
+    height: "650px",
+    minHeight: "500px",
+    width: "100%",
+  }}
+>
+        <ReactFlow
+  className="w-full h-full"
+  nodes={nodes}
+  edges={edges}
+  nodeTypes={nodeTypes}
+  onNodesChange={onNodesChange}
+  onEdgesChange={onEdgesChange}
+  onConnect={onConnect}
+ defaultViewport={{ x: 0, y: 0, zoom: 0.7 }}
+>
             <Background color="#d1d5db" gap={20} />
             <Controls />
             <MiniMap />
